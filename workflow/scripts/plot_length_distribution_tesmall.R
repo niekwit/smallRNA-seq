@@ -138,7 +138,6 @@ point_layer <- function(data, y) {
   geom_point(
     data = data,
     aes(x = x_pos, y = .data[[y]]),
-    position = position_jitter(width = 0.05, height = 0, seed = 1),
     size = 1.5,
     shape = 16,
     colour = "black",
