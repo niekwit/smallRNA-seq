@@ -19,25 +19,6 @@ def samples():
     return [os.path.basename(f).split(".")[0] for f in fastq]
 
 
-def get_dependencies(wildcards):
-    """Input function for TEsmall rule"""
-
-    inputs = {
-        "fastq": f"reads/{wildcards.sample}/{wildcards.sample}.fastq.gz",
-    }
-
-    # When the genome database does not yet exist, LEADER_SAMPLE is set to the
-    # first sample so it runs alone and builds the database; all other samples
-    # wait for it. When the database already exists LEADER_SAMPLE is None and
-    # every sample runs in parallel immediately.
-    if LEADER_SAMPLE is not None and wildcards.sample != LEADER_SAMPLE:
-        inputs["leader_finished"] = (
-            f"results/te_small/{LEADER_SAMPLE}/count_summary.txt"
-        )
-
-    return inputs
-
-
 def comparisons(config):
     reference_condition = config["reference_condition"]
 
