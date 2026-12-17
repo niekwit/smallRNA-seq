@@ -1,8 +1,28 @@
+# Install TEsmall genome database (does nothing if it is already complete)
+# --------------------------------------------------------
+# The flag file, rather than the database itself, is the output so that Snakemake
+# never deletes files from a database shared by analyses.
+rule install_te_small_db:
+    output:
+        touch(f"resources/te_small_db/{GENOME}.done"),
+    log:
+        f"logs/te_small/install_db_{GENOME}.log",
+    conda:
+        "../envs/te_small.yaml"
+    params:
+        genome=GENOME,
+        dbfolder=config["tesmall"]["dbfolder"],
+    script:
+        "../scripts/install_te_small_db.py"
+
+
 # Run TEsmall analysis
 # --------------------------------------------------------
 rule te_small:
     input:
-        unpack(get_dependencies),
+        fastq="reads/{sample}/{sample}.fastq.gz",
+        # ancient: re-creating the flag file should not re-run all samples
+        db=ancient(f"resources/te_small_db/{GENOME}.done"),
     output:
         txt="results/te_small/{sample}/count_summary.txt",
         report="results/te_small/{sample}/report.html",

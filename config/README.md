@@ -36,7 +36,7 @@ This table lists all parameters that can be used to run the workflow.
 | adapter                     | str         | 3' adapter sequence to trim                                                                                  | `AGATCGGAAGAGCACACGTCT`  |
 | extra                       | str         | additional `cutadapt` arguments                                                                              | `"-m 16 --trimmed-only -q 20"` |
 | **tesmall**                 |             |                                                                                                              |                          |
-| dbfolder                    | str         | path to the TEsmall database directory (built on the first run if absent)                                    | `/path/to/te_small_db`   |
+| dbfolder                    | str         | path to the TEsmall database directory (the genome is downloaded before TEsmall runs if absent)              | `/path/to/te_small_db`   |
 | minlen                      | int         | minimum read length                                                                                          | `16`                     |
 | maxlen                      | int         | maximum read length                                                                                          | `36`                     |
 | maxaln                      | int         | maximum number of alignments per read                                                                        | `100`                    |
