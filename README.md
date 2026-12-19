@@ -48,6 +48,7 @@ Prepare your analysis directory as follows:
     │   ├── deseq2_full.R
     │   ├── deseq2.R
     │   ├── expand_collapsed_bam.py
+    │   ├── install_te_small_db.py
     │   ├── pingpong.py
     │   ├── plot_length_distribution.R
     │   ├── plot_length_distribution_tesmall.R
