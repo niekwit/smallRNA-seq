@@ -4,14 +4,14 @@
 # never deletes files from a database shared by analyses.
 rule install_te_small_db:
     output:
-        touch(f"resources/te_small_db/{GENOME}.done"),
+        touch(TESMALL_DB_FLAG),
     log:
         f"logs/te_small/install_db_{GENOME}.log",
     conda:
         "../envs/te_small.yaml"
     params:
         genome=GENOME,
-        dbfolder=config["tesmall"]["dbfolder"],
+        dbfolder=TESMALL_DB,
     script:
         "../scripts/install_te_small_db.py"
 
@@ -22,7 +22,7 @@ rule te_small:
     input:
         fastq="reads/{sample}/{sample}.fastq.gz",
         # ancient: re-creating the flag file should not re-run all samples
-        db=ancient(f"resources/te_small_db/{GENOME}.done"),
+        db=ancient(TESMALL_DB_FLAG),
     output:
         txt="results/te_small/{sample}/count_summary.txt",
         report="results/te_small/{sample}/report.html",
@@ -38,7 +38,7 @@ rule te_small:
         outdir=lambda wildcards, output: os.path.dirname(output.txt),
         genome=GENOME,
         adapter=config["cutadapt"]["adapter"],
-        dbfolder=config["tesmall"]["dbfolder"],
+        dbfolder=TESMALL_DB,
         minlen=config["tesmall"]["minlen"],
         maxlen=config["tesmall"]["maxlen"],
         maxaln=config["tesmall"]["maxaln"],

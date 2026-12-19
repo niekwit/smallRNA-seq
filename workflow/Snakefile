@@ -32,6 +32,21 @@ SAMPLES = samples()
 CONDITIONS = conditions(config)
 NCRNA_URL = ensembl_ncrna_url(config)
 check_mirna_correction_settings(config)
+
+# TEsmall database folder. A relative path is resolved against the analysis
+# directory, because te_small.py runs TEsmall from reads/{sample}.
+TESMALL_DB = os.path.expanduser(config["tesmall"]["dbfolder"])
+if not os.path.isabs(TESMALL_DB):
+    TESMALL_DB = os.path.abspath(TESMALL_DB)
+
+# Flag file made once the genome database is installed. Remove it if the database
+# is gone, so that it is installed again before the next TEsmall job.
+TESMALL_DB_FLAG = f"resources/te_small_db/{GENOME}.done"
+if os.path.exists(TESMALL_DB_FLAG) and not os.path.isdir(
+    os.path.join(TESMALL_DB, "genomes", GENOME)
+):
+    os.remove(TESMALL_DB_FLAG)
+
 EXT = ["1.ebwt", "2.ebwt", "3.ebwt", "4.ebwt", "rev.1.ebwt", "rev.2.ebwt"]
 COMPARISONS = comparisons(config)
 TE = te(config)
