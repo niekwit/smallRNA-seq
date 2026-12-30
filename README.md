@@ -10,6 +10,12 @@ A Snakemake workflow for `smallRNA-seq` analysis.
 
 Based on [Zoch et al.](https://www.nature.com/articles/s41586-020-2557-5), [Han et al.](https://academic.oup.com/bioinformatics/article/31/4/593/2748154?login=true), [Castañeda et al.](https://link.springer.com/article/10.15252/embj.201386855), and [Van Lopik et al.](https://www.nature.com/articles/s41467-023-42787-1).
 
+## Citation
+
+If you use this workflow in your work, please cite:
+
+> Bona, N., Wit, N., Williamson, J.C. et al. MORC2A safeguards male germline development by promoting CpG methylation and H3K9me3 at young retrotransposons. Nat Commun (2026). https://doi.org/10.1038/s41467-026-80301-5
+
 ## Usage
 
 Prepare your analysis directory as follows:
